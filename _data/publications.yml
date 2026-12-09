@@ -19,7 +19,6 @@
   year: 2026
   type: conference
   selected: false
-  note: "To appear"
   links:
     pdf: "https://arxiv.org/pdf/2608.08413"
     code: "https://github.com/aster-test-generation/tangent-ase-2026"
