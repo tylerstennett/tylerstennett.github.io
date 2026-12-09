@@ -5,6 +5,14 @@
 # type is one of: conference | journal | workshop | demo | preprint
 # note renders after the venue (e.g. "To appear", "*Equal contribution").
 
+- title: "Gerbil: A Large-Scale Characterization of Developer-Written API Tests"
+  authors: "Tyler Stennett, Rangeet Pan, Alessandro Orso, Saurabh Sinha"
+  venue: "Proceedings of the IEEE/ACM 49th International Conference on Software Engineering (ICSE '27)"
+  year: 2027
+  type: conference
+  selected: false
+  note: "To appear"
+
 - title: "Tangent: An Empirical Study of Testing Practices for LLM-Based Agent Applications"
   authors: "Rangeet Pan, Tyler Stennett, Divya Sankar, Bridget McGinn, Alessandro Orso, Raju Pavuluri, Saurabh Sinha, Maja Vukovic"
   venue: "Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26)"
