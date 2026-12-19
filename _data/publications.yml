@@ -22,6 +22,7 @@
   selected: false
   links:
     pdf: "https://arxiv.org/pdf/2608.08413"
+    doi: "https://doi.org/10.1145/3832783.3837414"
     code: "https://github.com/aster-test-generation/tangent-ase-2026"
 
 - title: "Sakura: An Approach for Generating Complex Tests from Natural Language Test Descriptions"
