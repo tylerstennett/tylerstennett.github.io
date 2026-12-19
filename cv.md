@@ -1,5 +1,6 @@
 ---
 title: CV
+heading: Curriculum vitae
 permalink: /cv/
 updated: 2026-09-05
 pdf: /assets/files/Tyler_Stennett_CV.pdf
@@ -8,8 +9,8 @@ pdf: /assets/files/Tyler_Stennett_CV.pdf
 {% assign cv_url = page.pdf | relative_url %}
 
 <div class="cv-actions">
-  <a class="button" href="{{ cv_url }}" download="Tyler_Stennett_CV.pdf">Download PDF</a>
-  <a class="cv-open" href="{{ cv_url }}" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">&#8599;</span></a>
+  <a class="button" href="{{ cv_url }}" download="Tyler_Stennett_CV.pdf">{% include icon.html name="download" %} Download PDF</a>
+  <a class="cv-open" href="{{ cv_url }}" target="_blank" rel="noopener">Open in new tab {% include icon.html name="external" %}</a>
   <span class="cv-updated">Updated {{ page.updated | date: "%B %Y" }}</span>
 </div>
 

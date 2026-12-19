@@ -3,5 +3,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
   {% feed_meta %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/ts.svg' | relative_url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}">
+  {% if page.layout == "home" %}<link rel="preload" as="image" href="{{ '/assets/img/tech-tower.webp' | relative_url }}">{% endif %}
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>

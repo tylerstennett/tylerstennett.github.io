@@ -1,12 +1,25 @@
 <header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav class="site-nav">
-      {% assign nav_items = "Publications:/publications/|Teaching:/teaching/|Talks:/talks/|CV:/cv/|News:/news/" | split: "|" %}
-      {% for item in nav_items %}
+  <div class="container header-inner">
+    <a class="site-name{% if page.url == '/' %} monogram{% endif %}" href="{{ '/' | relative_url }}" aria-label="{% if page.url == '/' %}TS. {% endif %}{{ site.title }} home">
+      {% if page.url == "/" %}TS{% else %}{{ site.title }}{% endif %}<span aria-hidden="true">.</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation menu" hidden>
+      {% include icon.html name="menu" %}{% include icon.html name="close" %}
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      {% assign items = "Home:/|Publications:/publications/|Teaching:/teaching/|Talks:/talks/|News:/news/|CV:/cv/" | split: "|" %}
+      {% for item in items %}
         {% assign parts = item | split: ":" %}
-        <a href="{{ parts[1] | relative_url }}"{% if page.url contains parts[1] %} class="active"{% endif %}>{{ parts[0] }}</a>
+        <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] %} aria-current="page"{% elsif page.layout == "post" and parts[0] == "News" %} aria-current="location"{% endif %}>
+          {% if parts[0] == "CV" %}{% include icon.html name="pdf" %}{% endif %}{{ parts[0] }}
+        </a>
       {% endfor %}
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+    </button>
   </div>
 </header>
+<script>
+  {% include navigation.js %}
+</script>

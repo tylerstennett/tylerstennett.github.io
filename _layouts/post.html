@@ -1,9 +1,9 @@
 ---
 layout: default
 ---
-<article class="post">
+<article class="container page post">
+  <a class="more back" href="{{ '/news/' | relative_url }}">{% include icon.html name="arrow" %} All news</a>
   <h1>{{ page.title }}</h1>
-  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
   {{ content }}
-  <p class="back-link"><a href="{{ '/news/' | relative_url }}">&larr; All news</a></p>
 </article>

@@ -1,7 +1,8 @@
 # Publications rendered on /publications/ (grouped by year, YAML order within
 # a year) and, when selected: true, in the homepage "Selected Publications"
 # section (first three).
-# Every key under links: is optional; only present keys render as pills.
+# Every key under links: is optional. art selects a homepage illustration
+# from selected-papers.webp (sakura, hamster, or graph) and is optional.
 # type is one of: conference | journal | workshop | demo | preprint
 # note renders after the venue (e.g. "To appear", "*Equal contribution").
 
@@ -26,6 +27,7 @@
 - title: "Sakura: An Approach for Generating Complex Tests from Natural Language Test Descriptions"
   authors: "Tyler Stennett, Rangeet Pan, Bridget McGinn, Alessandro Orso, Saurabh Sinha"
   venue: "Proceedings of the 35th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA '26)"
+  art: sakura
   year: 2026
   type: conference
   selected: true
@@ -46,6 +48,7 @@
 - title: "Hamster: A Large-Scale Study and Characterization of Developer-Written Tests"
   authors: "Rangeet Pan*, Tyler Stennett*, Raju Pavuluri, Nate Levin, Alessandro Orso, Saurabh Sinha"
   venue: "Proceedings of the IEEE/ACM 48th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP '26)"
+  art: hamster
   year: 2026
   type: conference
   selected: true
@@ -69,6 +72,7 @@
 - title: "A Multi-Agent Approach for REST API Testing with Semantic Graphs and LLM-Driven Inputs"
   authors: "Myeongsoo Kim, Tyler Stennett, Saurabh Sinha, Alessandro Orso"
   venue: "Proceedings of the IEEE/ACM 47th International Conference on Software Engineering (ICSE '25)"
+  art: graph
   year: 2025
   type: conference
   selected: true

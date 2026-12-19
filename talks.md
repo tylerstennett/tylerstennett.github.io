@@ -3,17 +3,20 @@ title: Talks
 permalink: /talks/
 ---
 
-<ul class="item-list">
+<ul class="entries">
 {% assign talks = site.data.talks | sort: "date" | reverse %}
 {% for talk in talks %}
-  <li class="item">
-    <div class="item-title">{{ talk.title }}</div>
-    <div class="item-meta">{{ talk.event }} &middot; {{ talk.location }} &middot; <time datetime="{{ talk.date | date_to_xmlschema }}">{{ talk.date | date: "%B %Y" }}</time></div>
-    {% if talk.links %}
-    <div class="pub-links">
-      {% for link in talk.links %}<a class="pill" href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}
+  <li>
+    <time datetime="{{ talk.date | date_to_xmlschema }}">{{ talk.date | date: "%B %Y" }}</time>
+    <div>
+      <h2>{{ talk.title }}</h2>
+      <p class="meta">{{ talk.event }} <span>&middot; {{ talk.location }}</span></p>
+      {% if talk.links %}
+      <div class="resources">
+        {% for link in talk.links %}<a href="{{ link[1] }}">{{ link[0] | capitalize }}</a>{% endfor %}
+      </div>
+      {% endif %}
     </div>
-    {% endif %}
   </li>
 {% endfor %}
 </ul>

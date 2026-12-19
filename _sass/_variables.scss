@@ -1,21 +1,47 @@
-// Design tokens. Colors are CSS custom properties so a dark mode can be
-// added later with a single prefers-color-scheme override block.
-
-:root {
-  --color-bg: #ffffff;
-  --color-surface: #f6f7f8;
-  --color-text: #1a1a1a;
-  --color-muted: #6b7280;
-  --color-border: #e5e7eb;
-  --color-accent: #003057;        // Georgia Tech navy
-  --color-accent-hover: #1a5a8a;
-  --color-gold: #b3a369;          // Georgia Tech gold - small accents only
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
 }
 
-// Serif display for the name and headings, system sans for body text.
-// All system stacks: zero external font requests.
-$font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-$font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
-$breakpoint-sm: 560px;
+$font-display: "Newsreader", Georgia, serif;
+$font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$mobile: 45rem;
+$tablet: 58rem;
+
+:root {
+  --paper: #fff;
+  --sky: #f8f9fa;
+  --ink: #122a48;
+  --text: #293747;
+  --muted: #57677b;
+  --rule: #dfe4e9;
+  --gold: #d59d3b;
+  --link: #1b5791;
+  --underline: #b2c8dd;
+  --tint: #edf3f8;
+  --gutter: clamp(1.25rem, 6vw, 6rem);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101c2a;
+  --sky: #152639;
+  --ink: #f3f6fc;
+  --text: #dce5ef;
+  --muted: #adbfd2;
+  --rule: #304359;
+  --gold: #efbd65;
+  --link: #99ccff;
+  --underline: #516e89;
+  --tint: #1d334b;
+}

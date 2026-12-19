@@ -1,0 +1,182 @@
+// The architectural drawing always meets the bottom edge of the masthead.
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--paper), var(--sky));
+  border-bottom: 1px solid var(--rule);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("../img/tech-tower.webp") bottom right / auto 88% no-repeat;
+    filter: brightness(1.015);
+    mix-blend-mode: multiply;
+  }
+}
+
+[data-theme="dark"] .hero::before,
+[data-theme="dark"] .paper-art {
+  filter: brightness(1.015) invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+  opacity: .8;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.6rem, 3vw, 2.5rem);
+  min-height: clamp(20rem, 26vw, 25rem);
+  padding-block: 3rem;
+}
+
+.profile {
+  width: clamp(9.5rem, 14.3vw, 12.25rem);
+  border-radius: 50%;
+  border: 5px solid var(--paper);
+  box-shadow: 0 0 0 1px rgba(18,42,72,.06), 0 6px 24px rgba(18,42,72,.1);
+}
+
+.intro {
+  padding-top: .55rem;
+  h1 {
+    font-size: clamp(3rem, 5.22vw, 4.65rem);
+    font-weight: 520;
+    line-height: 1.06;
+    letter-spacing: -.04em;
+  }
+  p {
+    margin: .6rem 0 1.25rem;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  span { font-weight: 400; color: var(--muted); }
+}
+
+.home { padding-block: clamp(2.75rem, 4.3vw, 4rem) 4.5rem; }
+.overview {
+  display: grid;
+  grid-template-columns: 1.54fr 1fr;
+  gap: clamp(3rem, 7.5vw, 7.5rem);
+}
+
+.section-heading, .bio h2 { margin-bottom: 1.25rem; }
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+}
+.bio a { font-weight: 500; }
+.more {
+  display: inline-flex;
+  gap: .55rem;
+  align-items: center;
+  font-size: .91rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: .25rem;
+  .icon { width: 1.1rem; transition: transform .16s; }
+  &:hover .icon { transform: translateX(3px); }
+}
+
+.timeline {
+  li {
+    position: relative;
+    padding: 0 0 1.25rem 1.65rem;
+    line-height: 1.4;
+    &::before {
+      content: "";
+      position: absolute;
+      left: .05rem;
+      top: .36rem;
+      height: .55rem;
+      width: .55rem;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: .3rem;
+      border-left: 1px solid var(--rule);
+      top: 1.14rem;
+      bottom: -.12rem;
+    }
+    &:last-child { padding-bottom: 0; }
+  }
+
+  time {
+    font-size: .83rem;
+    display: block;
+    font-weight: 500;
+    margin-bottom: .22rem;
+  }
+
+  a {
+    display: block;
+    color: var(--ink);
+    font-size: 1.02rem;
+    font-weight: 570;
+    text-decoration: none;
+    &:hover { color: var(--link); text-decoration: underline var(--underline); }
+  }
+}
+
+.selected {
+  border-top: 1px solid var(--rule);
+  margin-top: 3.1rem;
+  padding-top: 3rem;
+}
+
+@media (max-width: 77rem) {
+  .hero::before { background-size: 50% auto; }
+}
+
+@media (max-width: 64rem) {
+  .intro .social { font-size: .9rem; gap: 1.1rem; }
+  .hero::before { background-size: 46% auto; }
+}
+
+@media (max-width: $tablet) {
+  .hero-inner { min-height: 18rem; gap: 1.25rem; }
+  .profile { width: 8rem; }
+  .intro .social { font-size: .87rem; gap: 1rem; }
+  .hero::before { background-size: 42% auto; }
+  .overview { grid-template-columns: 1.32fr 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: $mobile) {
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 2.1rem 0 calc(46vw + .5rem);
+    gap: 1rem;
+  }
+  .profile { width: 7.75rem; border-width: 4px; }
+  .hero::before { background-size: 99% auto; }
+  .intro {
+    h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+    p { margin: .35rem 0 .75rem; }
+    .social { gap: .1rem 4vw; }
+  }
+  .home { padding-block: 2.4rem; max-width: 34rem; }
+  .overview { grid-template-columns: 1fr; gap: 2.25rem; }
+  .section-heading, .bio h2 { margin-bottom: .9rem; }
+  .selected { margin-top: 2.25rem; padding-top: 2.25rem; }
+  .timeline li { padding-bottom: 1.12rem; }
+  .more { font-size: .87rem; }
+}
+
+@media (max-width: 26rem) {
+  .selected h2 { font-size: clamp(1.4rem, 7vw, 1.8rem); }
+  .section-heading { column-gap: .5rem; }
+  .more { gap: .25rem; }
+}
+
+@media (max-width: 22rem) {
+  .intro .social, .footer-inner .social { font-size: .82rem; gap: .75rem; }
+}

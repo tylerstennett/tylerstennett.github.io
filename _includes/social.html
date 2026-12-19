@@ -1,0 +1,5 @@
+<div class="social">
+  <a href="mailto:{{ site.author.email }}">{% include icon.html name="email" %}Email</a>
+  {% if site.scholar_url != "" %}<a href="{{ site.scholar_url | escape }}">{% include icon.html name="scholar" %}Google Scholar</a>{% endif %}
+  <a href="https://github.com/{{ site.github_username }}">{% include icon.html name="github" %}GitHub</a>
+</div>

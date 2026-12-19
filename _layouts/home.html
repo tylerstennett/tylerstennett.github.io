@@ -2,42 +2,51 @@
 layout: default
 ---
 <section class="hero">
-  <img class="profile" src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Portrait of {{ site.author.name }}" width="140" height="140">
-  <div class="hero-text">
-    <h1>{{ site.title }}</h1>
-    <p class="hero-subtitle">PhD Student, Computer Science<br>Georgia Institute of Technology</p>
-    <div class="hero-links">
-      <a href="mailto:{{ site.author.email }}">Email</a>
-      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
-      {% if site.scholar_url != "" %}<a href="{{ site.scholar_url }}">Google Scholar</a>{% endif %}
+  <div class="container hero-inner">
+    <img class="profile" src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Portrait of {{ site.author.name }}" width="640" height="640" fetchpriority="high">
+    <div class="intro">
+      <h1>{{ site.title }}</h1>
+      <p>PhD Student in Computer Science<br><span>Georgia Institute of Technology</span></p>
+      {% include social.html %}
     </div>
   </div>
 </section>
 
-<section class="bio">
-  {{ content }}
-</section>
+<div class="container home">
+  <div class="overview">
+    <section class="bio">
+      <h2>About me</h2>
+      {{ content }}
+    </section>
 
-<section class="home-section">
-  <h2 class="eyebrow">News</h2>
-  <ul class="news-list">
-    {% for post in site.posts limit: 4 %}
-    <li>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </li>
+    <section>
+      <div class="section-heading">
+        <h2>Recent news</h2>
+        <a class="more" href="{{ '/news/' | relative_url }}">All news {% include icon.html name="arrow" %}</a>
+      </div>
+      <ul class="timeline">
+        {% for post in site.posts limit: 4 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            {{ post.title }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  {% assign selected = site.data.publications | where: "selected", true %}
+  {% if selected.size > 0 %}
+  <section class="selected">
+    <div class="section-heading">
+      <h2>Selected publications</h2>
+      <a class="more" href="{{ '/publications/' | relative_url }}" aria-label="View all publications">View all {% include icon.html name="arrow" %}</a>
+    </div>
+    {% for pub in selected limit: 3 %}
+      {% include publication.html pub=pub %}
     {% endfor %}
-  </ul>
-  <p class="see-all"><a href="{{ '/news/' | relative_url }}">All news &rarr;</a></p>
-</section>
-
-{% assign selected = site.data.publications | where: "selected", true %}
-{% if selected.size > 0 %}
-<section class="home-section">
-  <h2 class="eyebrow">Selected Publications</h2>
-  {% for pub in selected limit: 3 %}
-    {% include publication.html pub=pub %}
-  {% endfor %}
-  <p class="see-all"><a href="{{ '/publications/' | relative_url }}">Full list &rarr;</a></p>
-</section>
-{% endif %}
+  </section>
+  {% endif %}
+</div>
