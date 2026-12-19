@@ -3,8 +3,8 @@
 // Academic pages
 .page {
   max-width: 62rem;
-  padding-block: clamp(3rem, 6vw, 5.5rem) 5rem;
-  h1 { margin-bottom: 2rem; }
+  padding-block: clamp(2.5rem, 4vw, 3.5rem) 3.5rem;
+  h1 { margin-bottom: 1.5rem; }
 }
 
 .entries > li, .year-group {
@@ -37,9 +37,23 @@
   &:hover { color: var(--link); text-decoration: underline var(--underline); }
 }
 
+.talks {
+  > li { grid-template-columns: 8rem 1fr; padding-block: 1.25rem; }
+  time { margin-top: 0; }
+  h2 { font-size: 1.3125rem; margin-bottom: .35rem; }
+  .meta { font-size: .94rem; line-height: 1.5; }
+}
+
+.news {
+  font-size: 1rem;
+  line-height: 1.65;
+  > li { padding-block: 1.875rem; }
+  h2 { font-size: 1.55rem; margin-bottom: .55rem; }
+}
+
 .post {
   max-width: 46rem;
-  h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: .75rem; }
+  h1 { font-size: clamp(2rem, 3.75vw, 2.75rem); margin-bottom: .75rem; }
   time { display: block; font-size: .95rem; margin-bottom: 1.75rem; }
   .back {
     margin-bottom: 2.5rem;
@@ -55,7 +69,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  margin: -.8rem 0 1.9rem;
+  margin: -.5rem 0 1.4rem;
+  font-size: 1rem;
   p { margin: 0; }
 }
 
@@ -83,25 +98,29 @@
 .search-status { font-size: .95rem; color: var(--muted); }
 .search-status:empty { margin: 0; }
 .year-group {
-  padding-block: 2.5rem;
-  h2 { font-variant-numeric: lining-nums tabular-nums; }
+  grid-template-columns: 8rem 1fr;
+  padding-block: 1.85rem;
+  h2 {
+    font-size: 1.875rem;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
 }
 
 .pub {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
-  line-height: 1.55;
+  gap: 1.75rem;
+  line-height: 1.48;
   &:not([hidden]) ~ .pub {
     border-top: 1px solid var(--rule);
-    padding-top: 1.85rem;
-    margin-top: 1.85rem;
+    padding-top: 1.3rem;
+    margin-top: 1.3rem;
   }
 }
 
-.selected .section-heading { margin-bottom: 2rem; }
+.selected .pub + .pub { padding-top: 1rem; margin-top: 1rem; }
 .paper-art {
-  width: 9.5rem;
+  width: 6.5rem;
   flex: none;
   aspect-ratio: 1;
   mix-blend-mode: multiply;
@@ -112,13 +131,13 @@
 }
 
 .pub-title {
-  font: 650 1.27rem/1.36 $font-body;
+  font: 650 1.15rem/1.35 $font-body;
   letter-spacing: -.02em;
-  margin-bottom: .5rem;
+  margin-bottom: .35rem;
 }
-.pub-authors { font-size: .985rem; margin-bottom: .25rem; text-wrap: pretty; }
+.pub-authors { font-size: .94rem; margin-bottom: .15rem; text-wrap: pretty; }
 .pub-venue {
-  font-size: .93rem;
+  font-size: .875rem;
   color: var(--muted);
   margin: 0;
   text-wrap: pretty;
@@ -128,7 +147,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
-  margin-top: .85rem;
+  margin-top: .6rem;
   a {
     display: inline-flex;
     gap: .4rem;
@@ -136,7 +155,7 @@
     font-size: .84rem;
     font-weight: 650;
     text-decoration: none;
-    padding: .35rem .72rem;
+    padding: .32rem .65rem;
     background: var(--tint);
     border-radius: .35rem;
     color: var(--link);
@@ -199,28 +218,34 @@
 }
 
 @media (max-width: $tablet) {
-  .year-group { grid-template-columns: 6rem 1fr; }
-  .pub { gap: 1.5rem; }
-  .paper-art { width: 7.5rem; }
+  .year-group { grid-template-columns: 5rem 1fr; }
+  .pub { gap: 1.25rem; }
+  .paper-art { width: 5.5rem; }
 }
 
 @media (max-width: $mobile) {
-  .page { padding-block: 2.5rem 3rem; }
-  .page h1 { margin-bottom: 1.6rem; }
+  .page { padding-block: 2rem 2.5rem; }
+  .page h1 { margin-bottom: 1.25rem; }
   .entries > li, .year-group {
     grid-template-columns: 1fr;
     gap: .75rem;
     padding-block: 1.6rem;
   }
-  .pub-search { width: 100%; }
-  .pub-title { font-size: 1.15rem; text-wrap: pretty; }
   .entries h2 { font-size: 1.45rem; }
-  .pub-venue { font-size: .88rem; }
-  .pub-authors { font-size: .95rem; }
+  .talks > li { padding-block: 1rem; gap: .35rem; }
+  .talks h2 { font-size: 1.225rem; }
+  .news > li { padding-block: 1.35rem; gap: .5rem; }
+  .news h2 { font-size: 1.375rem; }
+  .year-group {
+    padding-block: 1.35rem;
+    gap: .55rem;
+    h2 { font-size: 1.625rem; }
+  }
+  .pub-search { width: 100%; }
+  .pub-title { font-size: 1.0625rem; text-wrap: pretty; }
   .cv-actions { gap: 1rem; }
   .cv-actions .button { padding-inline: .8rem; }
   .cv-updated { width: 100%; }
-  .selected .section-heading { margin-bottom: 1.5rem; }
   .selected .pub { display: flow-root; }
-  .paper-art { width: 5rem; float: right; margin: 0 0 .75rem 1rem; }
+  .paper-art { width: 4rem; float: right; margin: 0 0 .4rem .75rem; }
 }

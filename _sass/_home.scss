@@ -55,7 +55,7 @@
   span { font-weight: 400; color: var(--muted); }
 }
 
-.home { padding-block: clamp(2.75rem, 4.3vw, 4rem) 4.5rem; }
+.home { padding-block: clamp(2.75rem, 4.3vw, 4rem) 3rem; }
 .overview {
   display: grid;
   grid-template-columns: 1.54fr 1fr;
@@ -128,8 +128,8 @@
 
 .selected {
   border-top: 1px solid var(--rule);
-  margin-top: 3.1rem;
-  padding-top: 3rem;
+  margin-top: 2.5rem;
+  padding-top: 2.25rem;
 }
 
 @media (max-width: 77rem) {
@@ -166,7 +166,7 @@
   .home { padding-block: 2.4rem; max-width: 34rem; }
   .overview { grid-template-columns: 1fr; gap: 2.25rem; }
   .section-heading, .bio h2 { margin-bottom: .9rem; }
-  .selected { margin-top: 2.25rem; padding-top: 2.25rem; }
+  .selected { margin-top: 2rem; padding-top: 1.75rem; }
   .timeline li { padding-bottom: 1.12rem; }
   .more { font-size: .87rem; }
 }

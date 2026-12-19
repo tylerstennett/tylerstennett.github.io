@@ -3,7 +3,7 @@ title: News
 permalink: /news/
 ---
 
-<ul class="entries">
+<ul class="entries news">
 {% for post in site.posts %}
   <li>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>

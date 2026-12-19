@@ -3,7 +3,7 @@ title: Talks
 permalink: /talks/
 ---
 
-<ul class="entries">
+<ul class="entries talks">
 {% assign talks = site.data.talks | sort: "date" | reverse %}
 {% for talk in talks %}
   <li>
