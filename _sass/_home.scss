@@ -9,7 +9,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url("../img/tech-tower.webp") bottom right / auto 88% no-repeat;
+    background: url("../img/tech-tower.webp") bottom right / auto 90% no-repeat;
     filter: brightness(1.015);
     mix-blend-mode: multiply;
   }
@@ -26,8 +26,8 @@
   display: flex;
   align-items: center;
   gap: clamp(1.6rem, 3vw, 2.5rem);
-  min-height: clamp(20rem, 26vw, 25rem);
-  padding-block: 3rem;
+  min-height: clamp(18rem, 23.5vw, 22.5rem);
+  padding-block: 2.5rem;
 }
 
 .profile {
@@ -133,16 +133,15 @@
 }
 
 @media (max-width: 77rem) {
-  .hero::before { background-size: 50% auto; }
+  .hero::before { background-size: 46% auto; }
 }
 
 @media (max-width: 64rem) {
   .intro .social { font-size: .9rem; gap: 1.1rem; }
-  .hero::before { background-size: 46% auto; }
 }
 
 @media (max-width: $tablet) {
-  .hero-inner { min-height: 18rem; gap: 1.25rem; }
+  .hero-inner { min-height: 16.25rem; gap: 1.25rem; }
   .profile { width: 8rem; }
   .intro .social { font-size: .87rem; gap: 1rem; }
   .hero::before { background-size: 42% auto; }
@@ -153,12 +152,13 @@
   .hero-inner {
     flex-direction: column;
     text-align: center;
-    padding: 2.1rem 0 calc(46vw + .5rem);
-    gap: 1rem;
+    padding: 1.5rem 0 calc(46vw + .5rem);
+    gap: .75rem;
   }
-  .profile { width: 7.75rem; border-width: 4px; }
+  .profile { width: 7.25rem; border-width: 4px; }
   .hero::before { background-size: 99% auto; }
   .intro {
+    padding-top: .25rem;
     h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
     p { margin: .35rem 0 .75rem; }
     .social { gap: .1rem 4vw; }

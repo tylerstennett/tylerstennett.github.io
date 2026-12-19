@@ -11,7 +11,7 @@
 }
 
 .header-inner {
-  min-height: 5rem;
+  min-height: 4.25rem;
   color: var(--ink);
   a { text-decoration: none; color: inherit; }
 }
@@ -110,7 +110,7 @@
   .site-nav { gap: 1rem; font-size: .9rem; }
 }
 @media (max-width: $mobile) {
-  .header-inner { min-height: 4rem; padding-block: .625rem; flex-wrap: wrap; }
+  .header-inner { min-height: 3.5rem; padding-block: .375rem; flex-wrap: wrap; }
   .monogram { font-size: 1.9rem; }
   .theme-toggle {
     order: 1;
